@@ -31,8 +31,11 @@ impl AocHttpClient {
     /// Retrieve input file asynchronously.
     async fn retrieve_file_async(&self) -> Result<String, Box<dyn std::error::Error>> {
         let file_name = format!("input_{}_{:02}.txt", self.year, self.day);
-        let path = "../../../Input/";
+        let path = "input/";
         let full_path = format!("{}{}", path, file_name);
+
+        // Create directory if it doesn't exist
+        fs::create_dir_all(path)?;
 
         // If file exists, read from disk
         if Path::new(&full_path).exists() {
@@ -55,9 +58,6 @@ impl AocHttpClient {
 
         let response = response.error_for_status()?;
         let output = response.text().await?;
-
-        // Create directory if it doesn't exist
-        fs::create_dir_all(path).ok();
 
         // Save the file
         fs::write(&full_path, &output)?;
