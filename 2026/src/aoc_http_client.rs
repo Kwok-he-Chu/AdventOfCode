@@ -10,10 +10,10 @@ pub struct AocHttpClient {
 
 impl AocHttpClient {
     /// Creates a new AocHttpClient instance.
-    /// Retrieves the session token from the AdventOfCodeSessionToken environment variable.
+    /// Retrieves the session token from the ADVENTOFCODESESSIONTOKEN environment variable.
     pub fn new(day: u32, year: u32) -> Result<Self, Box<dyn std::error::Error>> {
-        let session_token = env::var("AdventOfCodeSessionToken")
-            .map_err(|_| "AdventOfCodeSessionToken environment variable not set")?;
+        let session_token = env::var("ADVENTOFCODESESSIONTOKEN")
+            .map_err(|_| "ADVENTOFCODESESSIONTOKEN environment variable not set")?;
 
         Ok(AocHttpClient {
             session_token,
@@ -41,7 +41,10 @@ impl AocHttpClient {
         }
 
         // Fetch from Advent of Code
-        let url = format!("https://adventofcode.com/{}/day/{}/input", self.year, self.day);
+        let url = format!(
+            "https://adventofcode.com/{}/day/{}/input",
+            self.year, self.day
+        );
 
         let client = reqwest::Client::new();
         let response = client
