@@ -1,6 +1,7 @@
 mod aoc_http_client;
 mod day01;
 mod day02;
+mod day03;
 
 use std::env;
 
@@ -16,7 +17,7 @@ fn main() {
     match day {
         1 => day01::run(),
         2 => day02::run(),
-        // 3 => day03::run(),
+        3 => day03::run(),
         _ => {
             println!("Day {} not implemented yet", day);
         }
