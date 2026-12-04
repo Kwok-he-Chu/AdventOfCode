@@ -34,12 +34,19 @@ impl Day01 {
 
     fn part1(&self) -> u64 {
         let sorted = self.count_and_sort();
-        return sorted.iter().take(3).fold(1, |current: u64, vec| current * vec.0);
+        return sorted
+            .iter()
+            .take(3)
+            .fold(1, |current: u64, vec| current * vec.0);
     }
 
     fn part2(&self) -> u64 {
         let sorted = self.count_and_sort();
-        return sorted.iter().rev().take(3).fold(1, |current: u64, vec| current * vec.0);
+        return sorted
+            .iter()
+            .rev()
+            .take(3)
+            .fold(1, |current: u64, vec| current * vec.0);
     }
 }
 
