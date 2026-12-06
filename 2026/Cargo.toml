@@ -7,3 +7,8 @@ edition = "2021"
 reqwest = { version = "0.11", features = ["cookies"] }
 tokio = { version = "1", features = ["full"] }
 
+# Suppress unused warnings in debug mode
+[profile.dev]
+opt-level = 0
+lto = false
+
