@@ -16,7 +16,7 @@ impl Day01 {
             .map(|s| s.parse().unwrap())
             .collect();
 
-        Day01 { list }
+        return Day01 { list };
     }
 
     fn count_and_sort(&self) -> Vec<(u64, u64)> {

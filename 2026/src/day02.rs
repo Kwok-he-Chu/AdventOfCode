@@ -17,7 +17,7 @@ impl Day02 {
 
         //let input = "vvvvvv".to_string();
 
-        Day02 { input }
+        return Day02 { input };
     }
 
     fn find(start_index: u64, target: char) -> u64 {

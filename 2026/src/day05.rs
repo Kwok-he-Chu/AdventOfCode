@@ -18,7 +18,7 @@ struct Day05 {
 impl Day05 {
     fn try_new() -> Self {
         let client = AocHttpClient::new(5, 2026).expect("Failed to create client");
-        let mut input = client
+        let input = client
             .retrieve_file()
             .expect("Failed to retrieve file")
             .trim_end()
@@ -28,7 +28,7 @@ impl Day05 {
 
         let buttons: Vec<Button> = input.split_whitespace().map(Self::parse_input).collect();
 
-        Day05 { buttons }
+        return Day05 { buttons };
     }
 
     fn parse_input(input: &str) -> Button {
@@ -102,11 +102,11 @@ impl Day05 {
             for button in &self.buttons {
                 let mut current = Self::execute(button, value);
 
-                if (current.to_string().len() > 4) {
+                if current.to_string().len() > 4 {
                     current = value;
                 }
 
-                if (result.insert(current)) {
+                if result.insert(current) {
                     queue.push_back(current);
                 }
             }

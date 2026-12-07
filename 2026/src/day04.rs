@@ -7,7 +7,7 @@ struct Day04 {
 impl Day04 {
     fn try_new() -> Self {
         let client = AocHttpClient::new(4, 2026).expect("Failed to create client");
-        let mut input = client
+        let input = client
             .retrieve_file()
             .expect("Failed to retrieve file")
             .trim_end()
@@ -26,7 +26,7 @@ impl Day04 {
             .map(|s| s.parse().unwrap())
             .collect();
 
-        Day04 { list }
+        return Day04 { list };
     }
 
     fn is_valid_barcode(barcode: &str, length: usize) -> bool {
@@ -36,11 +36,11 @@ impl Day04 {
         for i in 0..chars.len() {
             let current_index = i % length;
 
-            if (chars[i] == '?') {
+            if chars[i] == '?' {
                 continue;
             }
 
-            if (found[current_index] != '?' && found[current_index] != chars[i]) {
+            if found[current_index] != '?' && found[current_index] != chars[i] {
                 return false;
             }
 

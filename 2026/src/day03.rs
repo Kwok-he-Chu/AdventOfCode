@@ -9,7 +9,7 @@ struct Day03 {
 impl Day03 {
     fn try_new() -> Self {
         let client = AocHttpClient::new(3, 2026).expect("Failed to create client");
-        let mut input = client
+        let input = client
             .retrieve_file()
             .expect("Failed to retrieve file")
             .trim_end()
@@ -30,9 +30,9 @@ impl Day03 {
         // #######"
         //             .to_string();
 
-        let mut grid = Self::parse_input_to_grid(&input);
+        let grid = Self::parse_input_to_grid(&input);
 
-        Day03 { grid }
+        return Day03 { grid }
     }
 
     fn find(grid: &[Vec<char>], x: usize, y: usize) -> Option<char> {
