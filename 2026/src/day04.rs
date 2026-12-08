@@ -25,7 +25,6 @@ impl Day04 {
             .split('\n')
             .map(|s| s.parse().unwrap())
             .collect();
-
         return Day04 { list };
     }
 
