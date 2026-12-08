@@ -27,7 +27,6 @@ impl Day05 {
         //input = "[9] [*9] [/2] [1->9] [oct] [bksp]".to_string();
 
         let buttons: Vec<Button> = input.split_whitespace().map(Self::parse_input).collect();
-
         return Day05 { buttons };
     }
 
@@ -73,16 +72,16 @@ impl Day05 {
         result.insert(0);
 
         for button_first in &self.buttons {
-            let node = Self::execute(button_first, 0);
-            result.insert(node);
+            let node_first = Self::execute(button_first, 0);
+            result.insert(node_first);
 
             for button_second in &self.buttons {
-                let v2 = Self::execute(button_second, node);
-                result.insert(v2);
+                let node_second = Self::execute(button_second, node_first);
+                result.insert(node_second);
 
                 for button_third in &self.buttons {
-                    let v3 = Self::execute(button_third, v2);
-                    result.insert(v3);
+                    let node_third = Self::execute(button_third, node_second);
+                    result.insert(node_third);
                 }
             }
         }
