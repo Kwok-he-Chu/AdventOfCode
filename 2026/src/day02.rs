@@ -16,7 +16,6 @@ impl Day02 {
             .to_string();
 
         //let input = "vvvvvv".to_string();
-
         return Day02 { input };
     }
 
