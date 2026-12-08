@@ -188,5 +188,5 @@ pub fn run() {
     let day = Day06::try_new();
     println!("Day 06 - Part 1: {}", day.part1());
     let p = day.part2();
-    println!("Day 06 - Part 2: {}, {}", p.0, p.1);
+    println!("Day 06 - Part 2: {},{}", p.0, p.1);
 }
