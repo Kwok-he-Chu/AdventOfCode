@@ -31,8 +31,7 @@ impl Day03 {
         //             .to_string();
 
         let grid = Self::parse_input_to_grid(&input);
-
-        return Day03 { grid }
+        return Day03 { grid };
     }
 
     fn find(grid: &[Vec<char>], x: usize, y: usize) -> Option<char> {
@@ -65,7 +64,6 @@ impl Day03 {
 
                 for b in y + 1..self.grid.len() {
                     for a in x + 1..self.grid[b].len() {
-                        // square, not rectangles-check :)
                         if a - x != b - y {
                             continue;
                         }
@@ -116,12 +114,6 @@ impl Day03 {
                 // calculate the other 2 corners
                 let c = (x - dy, y + dx);
                 let d = (a - dy, b + dx);
-
-                // check if coords are within grid bvounds
-                // TODO: move this to separate util function later
-                // if c.0 < 0 || c.1 < 0 || d.0 < 0 || d.1 < 0 {
-                //     continue;
-                // }
 
                 let (cx, cy) = (c.0 as usize, c.1 as usize);
                 let (dx, dy) = (d.0 as usize, d.1 as usize);
