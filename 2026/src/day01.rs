@@ -22,8 +22,8 @@ impl Day01 {
     fn count_and_sort(&self) -> Vec<(u64, u64)> {
         let mut seen: HashMap<u64, u64> = HashMap::new();
 
-        for &num in &self.list {
-            seen.entry(num).and_modify(|x| *x += 1).or_insert(1);
+        for &number in &self.list {
+            seen.entry(number).and_modify(|x| *x += 1).or_insert(1);
         }
 
         let mut sorted: Vec<(u64, u64)> = seen.into_iter().collect();
