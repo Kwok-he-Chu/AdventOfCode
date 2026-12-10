@@ -1,13 +1,7 @@
 mod aoc_http_client;
-mod day01;
-mod day02;
-mod day03;
-mod day04;
-mod day05;
-mod day06;
-mod day07;
-mod day08;
+mod solutions;
 
+use solutions::{day01, day02, day03, day04, day05, day06, day07, day08 /* day09 */};
 use std::env;
 
 fn main() {
@@ -28,6 +22,7 @@ fn main() {
         6 => day06::run(),
         7 => day07::run(),
         8 => day08::run(),
+        //9 => day09::run(),
         _ => {
             println!("Day {} not implemented yet", day);
         }
