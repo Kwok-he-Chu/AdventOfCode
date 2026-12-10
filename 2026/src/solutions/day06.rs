@@ -6,15 +6,8 @@ struct Node {
     id: u32,
 }
 
-#[derive(Debug, Clone)]
-struct Edge {
-    from: Node,
-    to: Node,
-}
-
 struct Graph {
     nodes: HashSet<Node>,
-    edges: Vec<Edge>,
     neighbours: HashMap<Node, Vec<Node>>,
 }
 
@@ -22,7 +15,6 @@ impl Graph {
     fn new() -> Self {
         Graph {
             nodes: HashSet::new(),
-            edges: Vec::new(),
             neighbours: HashMap::new(),
         }
     }
@@ -31,14 +23,12 @@ impl Graph {
         self.nodes.insert(Node { id });
     }
 
-    fn add_edge(&mut self, from_id: u32, to_id: u32) {
+    fn add_neighbour(&mut self, from_id: u32, to_id: u32) {
         let from = Node { id: from_id };
         let to = Node { id: to_id };
 
         self.add_node(from_id);
         self.add_node(to_id);
-
-        self.edges.push(Edge { from, to });
 
         self.neighbours
             .entry(from)
@@ -64,7 +54,7 @@ impl Graph {
 
                     for destination in nodes {
                         if let Ok(to) = destination.trim().parse::<u32>() {
-                            graph.add_edge(from, to);
+                            graph.add_neighbour(from, to);
                         }
                     }
                 }
@@ -109,7 +99,7 @@ struct Day06 {
 impl Day06 {
     fn try_new() -> Self {
         let client = AocHttpClient::new(6, 2026).expect("Failed to create client");
-        let mut input = client
+        let input = client
             .retrieve_file()
             .expect("Failed to retrieve file")
             .trim_end()
