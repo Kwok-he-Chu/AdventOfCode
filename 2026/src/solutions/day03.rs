@@ -38,17 +38,17 @@ impl Day03 {
         return grid.get(y)?.get(x).copied();
     }
 
-    fn find_square(start: (usize, usize), end: (usize, usize)) -> Vec<(usize, usize)> {
-        let mut result = Vec::new();
+    // fn find_square(start: (usize, usize), end: (usize, usize)) -> Vec<(usize, usize)> {
+    //     let mut result = Vec::new();
 
-        for y in start.1..=end.1 {
-            for x in start.0..=end.0 {
-                result.push((x, y));
-            }
-        }
+    //     for y in start.1..=end.1 {
+    //         for x in start.0..=end.0 {
+    //             result.push((x, y));
+    //         }
+    //     }
 
-        return result;
-    }
+    //     return result;
+    // }
 
     fn parse_input_to_grid(input: &str) -> Vec<Vec<char>> {
         input.lines().map(|line| line.chars().collect()).collect()
