@@ -107,7 +107,7 @@ impl Day08 {
         let mut lengths = vec![self.seed.len()];
         let mut step = 1;
 
-        for i in 0.. {
+        for _ in 0.. {
             let previous = *lengths.last().unwrap();
 
             if previous >= total_length {
