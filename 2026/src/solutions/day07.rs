@@ -99,9 +99,9 @@ impl Day07 {
         return Day07 { nodes };
     }
 
-    fn find_node(&self, name: &str) -> Option<&Node> {
-        self.nodes.iter().find(|node| node.name == name)
-    }
+    // fn find_node(&self, name: &str) -> Option<&Node> {
+    //     self.nodes.iter().find(|node| node.name == name)
+    // }
 
     fn visit(&self, name: &str, seen: &mut HashMap<String, (i32, i32)>) -> Option<(i32, i32)> {
         if let Some(&location) = seen.get(name) {
